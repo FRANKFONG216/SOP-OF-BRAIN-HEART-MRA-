@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRI 临床路径标准作业程序 (SOP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Microsoft YaHei', sans-serif;
+            background-color: #0a0c10;
+            color: #e2e8f0;
+        }
+
+        .workflow-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .sop-step {
+            position: relative;
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-indicator {
+            flex: 0 0 120px;
+            text-align: right;
+            padding-top: 1rem;
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .step-content {
+            flex: 1;
+            background: #161b22;
+            border-left: 4px solid #30363d;
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .sop-step:hover .step-content {
+            border-left-color: #38bdf8;
+            background: #1c2128;
+        }
+
+        .sequence-tag {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #38bdf8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        .injection-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            color: #fb7185;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px dashed #fb7185;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: rgba(251, 113, 133, 0.05);
+        }
+
+        .optional {
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 0.8rem;
+        }
+
+        /* Radiology Workstation Aesthetics */
+        .glass-header {
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #30363d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<header class="glass-header py-4 px-6 mb-8">
+    <div class="max-width-900 mx-auto flex justify-between items-center">
+        <div>
+            <h1 class="text-xl font-semibold tracking-tight text-white">MRI 心脑同扫临床路径 SOP</h1>
+            <p class="text-xs text-slate-500 uppercase tracking-widest mt-1">Radiology Standard Operating Procedure v1.0</p>
+        </div>
+        <div class="text-right">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-900 text-blue-200">
+                磁共振科室专用
+            </span>
+        </div>
+    </div>
+</header>
+
+<main class="workflow-container">
+
+    <!-- Step 1 -->
+    <div class="sop-step" style="animation-delay: 0.1s">
+        <div class="step-indicator">Phase 01<br>平扫阶段</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">头颅平扫</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">定位像</span>
+                <span class="sequence-tag">T1-FLAIR</span>
+                <span class="sequence-tag">T2WI</span>
+                <span class="sequence-tag">T2-FLAIR</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="sop-step" style="animation-delay: 0.2s">
+        <div class="step-indicator">Phase 02<br>功能成像</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">脑功能成像</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">DWI</span>
+                <span class="sequence-tag">3D ASL <span class="optional">(可选)</span></span>
+                <span class="sequence-tag">SWI <span class="optional">(可选)</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="sop-step" style="animation-delay: 0.3s">
+        <div class="step-indicator">Phase 03<br>血管评估</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">头颈血管壁平扫</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">3D FSE T1</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="sop-step" style="animation-delay: 0.4s">
+        <div class="step-indicator">Phase 04<br>心脏成像</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">心脏功能成像</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">定位像</span>
+                <span class="sequence-tag">bSSFP Cine</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="sop-step" style="animation-delay: 0.5s">
+        <div class="step-indicator">Phase 05<br>心肌定量</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">心肌定量成像 <span class="optional text-sm font-normal">(可选)</span></h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">Native T1 mapping</span>
+                <span class="sequence-tag">T2 mapping</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contrast Point 1 -->
+    <div class="injection-marker">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        首次注射对比剂 (Contrast Agent Injection)
+    </div>
+
+    <!-- Step 6 -->
+    <div class="sop-step" style="animation-delay: 0.6s">
+        <div class="step-indicator">Phase 06<br>首过灌注</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">心肌首过灌注</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">Perfusion + 增强</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contrast Point 2 -->
+    <div class="injection-marker">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        追加/维持对比剂浓度
+    </div>
+
+    <!-- Step 7 -->
+    <div class="sop-step" style="animation-delay: 0.7s">
+        <div class="step-indicator">Phase 07<br>血管增强</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">头颈血管壁增强</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">3D FSE T1 + 增强</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="sop-step" style="animation-delay: 0.8s">
+        <div class="step-indicator">Phase 08<br>延迟强化</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">心肌延迟强化</h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">PS LGE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 9 -->
+    <div class="sop-step" style="animation-delay: 0.9s">
+        <div class="step-indicator">Phase 09<br>后期定量</div>
+        <div class="step-content">
+            <h3 class="text-lg font-medium mb-2 text-white">增强后心肌定量成像 <span class="optional text-sm font-normal">(可选)</span></h3>
+            <div class="flex flex-wrap">
+                <span class="sequence-tag">Post T1 mapping</span>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="mt-12 mb-8 text-center text-slate-600 text-xs">
+    <p>© 2024 MRI 临床技术规范 | 扫描技术参数请参照具体设备厂商建议值</p>
+</footer>
+
+</body>
+</html>
